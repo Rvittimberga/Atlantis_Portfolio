@@ -1,0 +1,13 @@
+# Atlantis Future Generations Fund – portfolio model check
+# Python >= 3.12 (the notebook was run with Python 3.13).
+# Versions pinned to the ones the notebook was run with: the checks compare
+# Python with Excel to 1e-12, so keep these pins for a like-for-like rerun.
+
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+openpyxl==3.1.5
+
+# Running the notebook (display() needs IPython; jupyterlab also brings nbconvert)
+jupyterlab>=4.0
+ipykernel>=6.0

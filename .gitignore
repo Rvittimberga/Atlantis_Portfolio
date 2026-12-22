@@ -1,0 +1,15 @@
+# Full model: contains licensed market data, keep it local
+Atlantis_AFGF_portfolio_model.xlsx
+
+# Python
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.synctex.gz
+
+.DS_Store

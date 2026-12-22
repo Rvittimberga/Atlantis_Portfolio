@@ -1,0 +1,555 @@
+% Build: pdflatex report.tex (three passes). Figures and tables/holdings.tex come from figures.py.
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{textcomp}
+\usepackage{mathptmx}\usepackage[scaled=.91]{helvet}\usepackage{microtype}
+\usepackage[a4paper,top=1.95cm,bottom=1.75cm,left=1.75cm,right=1.75cm,columnsep=.72cm,headheight=14pt]{geometry}
+\usepackage{amsmath,graphicx,booktabs,tabularx,array,multirow,xcolor,caption,fancyhdr,enumitem,tikz,xurl,dblfloatfix,placeins}
+\usepackage{titlesec}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[most]{tcolorbox}
+\definecolor{navy}{HTML}{17305F}\definecolor{blue1}{HTML}{1F4E9E}\definecolor{teal1}{HTML}{1F9AA8}\definecolor{oran}{HTML}{B9610A}\definecolor{pale}{HTML}{EEF2F8}\definecolor{ink2}{HTML}{4A5462}
+\usepackage[colorlinks=true,linkcolor=blue1,citecolor=blue1,urlcolor=blue1,pdftitle={Strategic Asset Allocation for the Atlantis Future Generations Fund},pdfauthor={riccardo.vittimberga@edu.escp.eu, ESCP Business School}]{hyperref}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\titleformat{\section}{\sffamily\bfseries\large}{\thesection}{.6em}{}
+\titleformat{\subsection}{\sffamily\bfseries\normalsize}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{11pt plus 3pt minus 2pt}{4pt}\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{2.5pt}
+\captionsetup{font={footnotesize,sf},labelfont={bf},justification=raggedright,singlelinecheck=false,skip=4pt}
+\captionsetup[table]{position=top}
+\setlist{leftmargin=1.25em,itemsep=1.5pt,topsep=3pt,parsep=0pt}
+\setlength{\parindent}{1em}\setlength{\textfloatsep}{11pt plus 3pt minus 3pt}\setlength{\floatsep}{10pt plus 3pt minus 2pt}\setlength{\dbltextfloatsep}{12pt plus 3pt minus 3pt}
+\renewcommand{\topfraction}{.92}\renewcommand{\dbltopfraction}{.92}\renewcommand{\bottomfraction}{.7}\renewcommand{\textfraction}{.06}\renewcommand{\floatpagefraction}{.8}\renewcommand{\dblfloatpagefraction}{.8}
+\setcounter{topnumber}{3}\setcounter{dbltopnumber}{2}\setcounter{totalnumber}{5}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{.4pt}
+\fancyhead[L]{\sffamily\footnotesize\color{ink2}Atlantis Future Generations Fund: investment proposal}\fancyhead[R]{\sffamily\footnotesize\color{ink2}riccardo.vittimberga@edu.escp.eu}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink2}ESCP Business School}\fancyfoot[R]{\sffamily\footnotesize\color{ink2}\thepage}
+\newcommand{\tabset}{\footnotesize\sffamily\setlength{\tabcolsep}{3.4pt}\renewcommand{\arraystretch}{1.08}}
+\newcommand{\src}[1]{\par\vspace{2pt}{\scriptsize\sffamily\color{ink2}#1\par}}
+\newcommand{\usd}{US\$}
+\makeatletter\newcommand{\rawinput}[1]{\@@input #1 }\makeatother
+\hyphenpenalty=300\emergencystretch=1.5em
+\flushbottom\setlength{\parskip}{0pt plus .8pt}
+\begin{document}
+\twocolumn[{%
+\vspace*{8pt}\begin{center}
+{\sffamily\bfseries\LARGE Strategic Asset Allocation for the\\[2pt]Atlantis Future Generations Fund\par}\vspace{12pt}
+{\sffamily\normalsize\textbf{riccardo.vittimberga@edu.escp.eu}\quad$\cdot$\quad ESCP Business School\quad$\cdot$\quad December 2026\par}
+\end{center}\vspace{10pt}
+{\small\noindent\textbf{\sffamily Abstract.} We propose a strategic allocation for the \usd 20 billion Atlantis Future Generations Fund: 65.4\% listed equities, 15.2\% private markets, 10.9\% government bonds, 6.0\% real assets and 2.45\% cash, with five hedges. Expected returns are built from market prices at 30 September 2026, risk is measured on a deliberately severe basis, and weights come from 1,000 resampled maximum-Sharpe optimisations inside the mandate. The portfolio has an expected volatility of 15.7\% and an expected compound return of 7.6\% a year net of fees, against 6.7\% for the 70/30 Reference Portfolio. The target of US CPI + 6\% (8.37\%) is reached only when our views on nine companies are included (8.38\%). The one-year 95\% expected shortfall is 29.5\%, just inside the 30\% limit, and a repeat of 2007--09 would cost 43.9\%. All 19 mandate and policy limits are met. In a 2012--2026 backtest the portfolio beat the Reference by 2.3 points a year, but a strict version without hindsight or smoothed prices earned only 0.2 points more, at higher risk. The case for approval therefore rests on today's valuations and on the Fund's long horizon, not on past performance. We ask the Board for six decisions.\par\vspace{4pt}
+\noindent\textbf{\sffamily Keywords:} sovereign wealth fund; strategic asset allocation; resampled efficiency; expected shortfall; private markets; hedging; responsible investment\par}\vspace{24pt}
+}]
+\thispagestyle{fancy}
+
+\section{Our recommendation}
+
+The Atlantis Future Generations Fund cannot be drawn on before 2040, yet it was allocated when it was small and its team was a handful of people. The Board has asked how much risk the Fund should now take, in which forms, and how that risk should be controlled. Our answer is to take more growth risk than the 70/30 Reference Portfolio, to spread it more widely, and to run it close to a tail-risk limit that the Board can watch every quarter.
+
+Table~\ref{tab:key} gives the headline numbers. The proposal differs from the Reference in three ways. It holds about a third of the bonds. It puts 15.2\% of the Fund in private markets and 6.0\% in real assets, which the Reference does not hold. And within listed equities it owns less of the United States and twice the emerging-market weight of the global index.
+
+\begin{table}[t]\caption{The proposal in numbers}\label{tab:key}\tabset
+\begin{tabularx}{\columnwidth}{@{}Yrr@{}}\toprule
+ & Proposal & Ref. 70/30\\\midrule
+Expected return, compound, net of fees\\
+\quad at market prices & 7.60\% & 6.71\%\\
+\quad with our views & 8.38\% & 6.71\%\\
+Target: US CPI + 6\% & 8.37\% & 8.37\%\\
+Expected volatility & 15.7\% & 12.6\%\\
+Sharpe ratio, market prices / views & 0.31 / 0.36 & 0.27\\
+One-year 95\% expected shortfall & 29.5\% & --\\
+Loss in a 2007--09 replay & 43.9\% & 36.6\%\\
+Beta to global equities & 0.87 & 0.74\\
+Probability of a negative year & 28\% & --\\\bottomrule
+\end{tabularx}\src{Portfolio model, prices at 30 September 2026. The Sharpe ratio uses arithmetic returns over a 4.11\% T-bill.}\end{table}
+
+\begin{table}[t]\begin{tcolorbox}[enhanced,after skip=0pt,colback=white,colframe=black,boxrule=.6pt,arc=1.5pt,left=6pt,right=6pt,top=5pt,bottom=5pt,title={\sffamily\bfseries\small Decisions requested from the Board},coltitle=black,colbacktitle=white,titlerule=.4pt,toptitle=2pt,bottomtitle=2pt]
+\small\begin{enumerate}[leftmargin=1.3em]
+\item Approve the allocation in Table~\ref{tab:alloc} and the holdings in Appendix~A.
+\item Keep the current policy ranges, but cut the range for diversifying strategies to 0--10\%. Keep CPI + 6\% as the primary benchmark and the Reference as the comparison, with a tracking-error limit of 6\%.
+\item Set a working volatility ceiling of 15.9\%, the level at which our tail measure reaches 30\%.
+\item Require segregated index mandates for the large equity exposures, in place of the exchange-traded funds, and direct holdings of foreign government bonds.
+\item Approve the hedge programme, with \usd 86 million of option premium for the first year.
+\item Pace private-market commitments towards 13\% of net assets, and allow 12 months to cure a breach of the 20\% cap that is caused by market falls alone.
+\end{enumerate}
+\end{tcolorbox}\end{table}
+
+The report first sets out the mandate and market (Section~\ref{sec:mandate}) and the method (Section~\ref{sec:method}). Sections~\ref{sec:cma} and~\ref{sec:portfolio} build the portfolio. Section~\ref{sec:target} asks whether it can meet the target, and Section~\ref{sec:evidence} what history does and does not show. Sections~\ref{sec:risk} to~\ref{sec:governance} cover risk, hedging, responsible investment and governance.
+
+\section{Mandate, market and Board feedback}\label{sec:mandate}
+
+\subsection{What the Fund must do}
+The mandate asks for US CPI + 6\% a year, net of fees, over rolling ten-year periods. With market-implied inflation of 2.37\%, that is 8.37\%. Expected volatility must lie between 14\% and 18\%, and the one-year 95\% expected shortfall (ES) must be no worse than 30\% of net assets. At least half of the Fund must be realisable within 30 days. Gross exposure is capped at 130\%, private markets at 20\% and any single company at 3\%.
+
+Atlantis adds a constraint of its own. Copper and gas pay for about a third of government income and for the Fund's inflow of roughly \usd 1.5 billion a year. When commodity prices fall, contributions fall too, often as markets fall. The portfolio should not double up on that risk.
+
+\subsection{The October 2026 setting}
+Four features of the market shaped the allocation \cite{case}.
+
+\textit{Government bonds pay again, credit does not.} The ten-year US Treasury yields 5.28\%, while US investment-grade spreads are only 0.86\%. We therefore hold government bonds and no corporate bonds.
+
+\textit{Equity indices are concentrated.} The United States is about 62\% of the FTSE All-World, and ten companies make up about 39\% of the US index. A global index fund is in part a single bet on artificial-intelligence (AI) spending, and that same spending supports the copper price.
+
+\textit{Inflation is above target.} US CPI was 3.4\% in August and energy prices rose 16.3\% on the year, which argues for index-linked bonds, property and gold.
+
+\textit{Options are cheap.} The VIX stood at 16.4, near the low end of its 52-week range of 13.4 to 35.3.
+
+\subsection{What changed after the Board's review}
+Our first proposal expected 12.47\% a year, a figure that leaned on recent history. Table~\ref{tab:feedback} lists the Board's points and our response. The most important change is that expected returns now come from today's prices, and the headline falls by about four points a year.
+
+We kept three things on purpose: the investment themes (intelligence, security and demographics), the hedged government bonds in euro, sterling and yen, and the overweight in emerging markets.
+
+\begin{table}[t]\caption{Response to the Board's feedback}\label{tab:feedback}\tabset
+\begin{tabularx}{\columnwidth}{@{}L{1.75cm}YL{2.15cm}@{}}\toprule
+Board's point & What we did & Effect\\\midrule
+Returns rest on recent history & Rebuilt from yields and valuations, with bad, base and good cases & 12.5\% $\to$ 8.4\%\\\addlinespace[2pt]
+Hedge copper directly & Copper put spread replaces the Nasdaq put & Five simple hedges\\\addlinespace[2pt]
+Report net shorts & Only the copper hedge counts as a short; no borrowing & Shorts 0.85\%\\\addlinespace[2pt]
+Optimise formally & Resampled maximum Sharpe within every limit & Sharpe 0.36 vs 0.27\\\addlinespace[2pt]
+Listed private-equity funds are not private equity & Hamilton Lane private-market indices, de-smoothed & 5\% $\to$ 15.2\%\\\addlinespace[2pt]
+Check names against copper, gas and exclusions & SpaceX, Rigetti, Bayer and Leonardo removed; MetLife replaces J\&J & 12 $\to$ 9 stocks; all funds screened\\\bottomrule
+\end{tabularx}\end{table}
+
+\section{Data and method}\label{sec:method}
+
+\begin{figure*}[t]\centering
+\begin{tikzpicture}[font=\sffamily\scriptsize,node distance=3.2mm,
+ b/.style={draw=blue1,line width=.6pt,fill=pale,rounded corners=1.5pt,text width=2.42cm,minimum height=2.05cm,align=center,inner sep=2.5pt},
+ a/.style={-{Stealth[length=4pt]},draw=navy,line width=.8pt}]
+\node[b](1){\textbf{1. Data}\\[2pt]25 holdings,\\180 months;\\US-dollar returns;\\private indices de-smoothed};
+\node[b,right=of 1](2){\textbf{2. Risk}\\[2pt]Highest of three volatilities;\\correlations moved\\25\% toward 1};
+\node[b,right=of 2](3){\textbf{3. Returns}\\[2pt]Built from yields, valuations and\\risk premia at\\30 Sept 2026};
+\node[b,right=of 3](4){\textbf{4. Views}\\[2pt]Up to 6 points of extra return on\\nine companies, scaled by\\confidence};
+\node[b,right=of 4](5){\textbf{5. Weights}\\[2pt]1,000 resampled maximum-Sharpe\\portfolios inside\\all limits};
+\node[b,right=of 5](6){\textbf{6. Tests}\\[2pt]Backtest, attribution, VaR and ES,\\stress, liquidity,\\carbon};
+\foreach \i/\j in {1/2,2/3,3/4,4/5,5/6}\draw[a](\i)--(\j);
+\draw[a,dashed,draw=oran](6.south) -- ++(0,-3.4mm) -| node[pos=.25,below,text=oran]{annual review: test results feed back into assumptions and limits} (2.south);
+\end{tikzpicture}
+\caption{How the portfolio is built. Every step is calculated in the Excel model and recomputed independently in Python.}\label{fig:method}
+\end{figure*}
+
+\subsection{Data}
+The model covers 25 holdings with monthly returns from November 2011 to October 2026, in US dollars. Prices, yields and implied volatilities are Bloomberg values at 30 September 2026. Funds and companies with short histories use a stated proxy before their launch, for example Exelon for Constellation Energy and the Nasdaq-100 for IonQ. On average 36\% of the portfolio is on a proxy during the backtest.
+
+Private-market indices are based on appraisals and move too little. We remove the smoothing with the method of Geltner \cite{geltner}, where $\varphi$ is the first-order autocorrelation of quarterly returns:
+\begin{equation} r_t=\frac{r^{\ast}_t-\varphi\,r^{\ast}_{t-1}}{1-\varphi}. \end{equation}
+
+\subsection{Risk}
+The volatility of each holding is the highest of three estimates: its full history, an exponentially weighted average with a 36-month half-life, and the J.P. Morgan long-term assumption for its asset class \cite{jpm}, which acts as a floor. For private equity the floor binds: the published index shows 4\% volatility and we use 19.8\%.
+
+Correlations are repaired to the nearest valid matrix with Higham's algorithm \cite{higham}. We then move each one a quarter of the way toward 1, because diversification tends to fail when it is needed:
+\begin{equation} \rho'_{ij}=\rho_{ij}+0.25\,(1-\rho_{ij}). \end{equation}
+
+\subsection{Weights}
+A single mean--variance optimisation \cite{markowitz} treats uncertain inputs as facts. On our data it places 21 of 25 weights on a limit. We use Michaud's resampling \cite{michaud}: expected returns are redrawn 1,000 times from a distribution that reflects 15 years of estimation error, and for each draw $s$ we solve
+\begin{equation} \max_{w}\ \frac{w^{\top}\mu^{(s)}-r_f}{\sqrt{w^{\top}\Sigma w}}\quad\text{subject to all mandate limits.}\end{equation}
+The final weights are the average of the 1,000 solutions, adjusted by at most 0.14 points per holding to keep volatility at the 15.7\% risk target.
+
+\subsection{Tail risk}
+The mandate's test is a one-year 95\% ES. Expected shortfall is the average loss in the worst 5\% of years, and unlike VaR it is a coherent risk measure \cite{acerbi}. We scale the normal formula by the ratio $k$ of historical to normal daily shortfall and deduct the expected return:
+\begin{equation}\label{eq:es} \mathrm{ES}_{95\%}=2.063\,k\,\sigma-\mu,\qquad k=1.186. \end{equation}
+The choice is conservative on three counts: $\sigma$ already includes stressed correlations, $k$ adds the fat tail seen in daily data, and $\mu$ is the market-price return of 8.9\% (arithmetic), without our views.
+
+\subsection{Verification}
+A Python notebook recomputes the workbook from its raw data in 50 checks, most to within $10^{-9}$. We re-ran it for this report and all checks passed.
+
+\section{Capital market assumptions}\label{sec:cma}
+
+\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{figures/cma.pdf}
+\caption{Inputs to the optimisation. (a) Growth assets offer more return for more volatility; our views raise nine holdings. Tickers are defined in Appendix~A. (b) Equity funds, property and private markets move together once correlations are stressed, so government bonds and gold are the main diversifiers.}\label{fig:cma}\end{figure*}
+
+Historical averages are a poor guide to the next ten years. For the US equity fund, two standard errors around its historical mean are about 12 points on either side. We therefore build each return from what the market pays today (Table~\ref{tab:cma}).
+
+\textbf{Listed equities} average two methods: the Grinold--Kroner building blocks \cite{grinold} (dividends, net buybacks, real growth and inflation) and the earnings yield plus inflation. Emerging-market growth is reduced by one point a year for dilution, since new share issues absorb part of economic growth \cite{bernstein}. \textbf{Single companies} earn only what their market risk pays under the CAPM \cite{sharpe}, with an equity premium of 4.4 points over a 4.11\% T-bill. \textbf{Bonds} earn their yield plus the currency-hedging carry. \textbf{Private equity} earns the return of leveraged listed equity ($\beta=1.2$) plus one point; we keep the premium small because net-of-fee evidence for a larger one is mixed \cite{harris}. \textbf{Gold} averages an inflation hedge with zero real return \cite{erb} and the CAPM.
+
+\begin{table}[t]\caption{Capital market assumptions, \% a year}\label{tab:cma}\tabset
+\begin{tabularx}{\columnwidth}{@{}Yrrrl@{}}\toprule
+Asset & \multicolumn{2}{c}{Expected return} & Vol. & Method\\\cmidrule(lr){2-3}
+ & comp. & arith. & & \\\midrule
+US large companies & 6.8 & 8.4 & 17.6 & Blocks, E/P\\
+US mid-sized companies & 8.3 & 10.1 & 18.6 & Blocks, E/P\\
+Developed ex-US & 7.8 & 9.4 & 17.6 & Blocks, E/P\\
+Emerging markets & 8.9 & 11.1 & 20.9 & Blocks, E/P\\
+Government bonds & 4.8--5.2 & 4.9--5.4 & 2.1--6.4 & Yield + carry\\
+Private equity & 8.5 & 10.4 & 19.8 & Beta + premium\\
+Private credit & 6.7 & 7.7 & 14.0 & Yield $-$ loss\\
+Private real assets & 6.3 & 6.8 & 10.3 & Beta + premium\\
+Gold & 2.9 & 4.6 & 18.1 & Inflation, CAPM\\
+Reference 70/30 & 6.8 & 7.6 & 12.6 & Same rules\\\bottomrule
+\end{tabularx}\src{Compound = arithmetic $-\,\sigma^2/2$. E/P = earnings yield. The Reference is before a 0.05\% fee.}\end{table}
+
+These numbers are uncertain, and not equally so. Our two methods and the J.P. Morgan estimate agree within 0.3 points for US large companies, but span 3.6 points for emerging markets. That gap comes mostly from a low forward price--earnings ratio of 9.7, which assumes earnings that analysts forecast but companies have not yet delivered.
+
+\subsection{Views on nine companies}
+Our views apply only to nine companies linked to two themes: \textit{intelligence and security} (Constellation Energy, Iberdrola, Cameco, MP Materials, IonQ) and \textit{demographics} (MetLife, Novartis, Eli Lilly, Welltower). A full-confidence view adds 6 points a year to the CAPM return. Confidence is the average of four scores: link to the theme, visibility of cash flows, valuation against the market, and business maturity (Table~\ref{tab:views}). The index funds, bonds and private markets carry no view.
+
+\begin{table}[t]\caption{Confidence scores behind the views}\label{tab:views}\tabset
+\begin{tabularx}{\columnwidth}{@{}Yrrrrrr@{}}\toprule
+Company & Theme & Cash & Value & Matur. & Conf. & View\\\midrule
+MetLife & 1 & 1 & 1 & 1 & 1.00 & +6.0\\
+Constellation Energy & 1 & 1 & .5 & 1 & 0.88 & +5.3\\
+Iberdrola & 1 & 1 & .5 & 1 & 0.88 & +5.3\\
+Novartis & 1 & .5 & 1 & 1 & 0.88 & +5.3\\
+Eli Lilly & 1 & .5 & 0 & 1 & 0.63 & +3.8\\
+Welltower & 1 & .5 & 0 & 1 & 0.63 & +3.8\\
+MP Materials & 1 & 1 & 0 & 0 & 0.50 & +3.0\\
+Cameco & 1 & .5 & 0 & .5 & 0.50 & +3.0\\
+IonQ & 1 & 0 & 0 & 0 & 0.25 & +1.5\\\bottomrule
+\end{tabularx}\src{Scores 0, 0.5 or 1. View in percentage points a year. Value: forward P/E against MSCI ACWI (16.2).}\end{table}
+
+\section{The proposed portfolio}\label{sec:portfolio}
+
+\subsection{Allocation}
+Table~\ref{tab:alloc} and Figure~\ref{fig:alloc} show the result. Every asset class lies inside the Board's current range. Equities sit in the upper half of theirs. Fixed income, at 10.9\%, is close to its 10\% floor, because at the risk the mandate requires bonds take room that growth assets need.
+
+\begin{table}[t]\caption{Proposed allocation and policy ranges, \% of net assets}\label{tab:alloc}\tabset
+\begin{tabularx}{\columnwidth}{@{}Yrrrr@{}}\toprule
+Asset class & Weight & Ref. & Board range & Proposed\\\midrule
+Global public equities & 65.41 & 70 & 45--75 & 45--75\\
+Fixed income and credit & 10.90 & 30 & 10--35 & 10--35\\
+Real assets & 6.00 & 0 & 0--15 & 0--15\\
+Private markets & 15.24 & 0 & 0--20 & 0--20\\
+Diversifying strategies & 0.00 & 0 & 0--20 & \textbf{0--10}\\
+Cash and short duration & 2.45 & 0 & 2--10 & 2--10\\\midrule
+Total & 100.00 & 100 & &\\\bottomrule
+\end{tabularx}\end{table}
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figures/allocation.pdf}
+\caption{The proposal stays inside every range, near the floor for bonds and cash.}\label{fig:alloc}\end{figure}
+
+We hold no hedge funds. Put spreads and government bonds already protect against sharp falls, and their cost is visible in advance. We therefore propose halving the range for diversifying strategies. That keeps the door open without implying a plan.
+
+\subsection{Position on the efficient frontier}
+The portfolio with the highest Sharpe ratio has a volatility of only 10.5\% (Figure~\ref{fig:frontier}). It is outside the mandate. The required volatility of at least 14\% moves the Fund along the frontier, and each step buys return at a slightly worse rate: the Sharpe ratio of the best single-pass portfolio falls from 0.40 to 0.38. This is the price of a growth target, and a long horizon is what makes it reasonable to pay.
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figures/frontier.pdf}
+\caption{The proposal gives up 0.5 points of modelled return against a single-pass optimum in exchange for weights that do not hang on small input errors.}\label{fig:frontier}\end{figure}
+
+Resampling costs a further 0.03 and brings our Sharpe ratio to 0.36. We accept that cost, since the single-pass portfolio would change sharply with small revisions to the inputs.
+
+\subsection{Where the risk sits}
+Capital weights understate concentration. The nine vision holdings are 17.4\% of the Fund and 24.2\% of its variance (Figure~\ref{fig:riskc}). The four equity funds account for more than half. Government bonds use 10.9\% of capital and contribute 2.2\% of risk. No company exceeds 2.67\% directly; adding the shares held inside the index funds, Novartis reaches 2.92\%, close to the 3\% cap, and should be monitored on that basis.
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figures/riskcontrib.pdf}
+\caption{Share of capital against share of risk. The vision holdings and the equity funds use more risk than capital.}\label{fig:riskc}\end{figure}
+
+\begin{figure*}[t]\centering\includegraphics[width=.9\textwidth]{figures/map.pdf}
+\caption{Listed equities by country of risk, \% of the \usd 14.0 billion held in funds, shares and property companies (logarithmic colour scale). The portfolio looks through to 52 countries. Grey: no exposure.}\label{fig:map}\end{figure*}
+
+\subsection{Regions}
+The United States is 51.0\% of our listed equities against 63.6\% of MSCI ACWI, and emerging markets are 22.1\% against 11.0\% (Figure~\ref{fig:map}). Valuation drives both choices: the S\&P 500 trades at 19 times forward earnings, developed markets outside the US at 15 and emerging markets at 10. The overweight is not free of AI risk. Taiwan and South Korea are a third of the emerging-market fund, largely through semiconductor makers.
+
+\subsection{Factor exposures}
+We regress each listed holding on the five Fama--French factors \cite{fama} plus momentum \cite{carhart}. The portfolio is above all a market position: beta to global equities is 0.87, and global equities explain 86.6\% of its variance, against 97.0\% for the Reference. Style tilts are small (Table~\ref{tab:factors}). The largest is toward companies with low profitability, a result of the emerging-market fund and the early-stage names. At long-run premia the tilts together cost listed equities 0.5 points a year. We accept that as the price of the themes and limit it by capping IonQ and MP Materials at 1\% each.
+
+\begin{table}[t]\caption{Factor loadings}\label{tab:factors}\tabset
+\begin{tabularx}{\columnwidth}{@{}Yrrrrrr@{}}\toprule
+ & Mkt & SMB & HML & RMW & CMA & WML\\\midrule
+Portfolio & 0.88 & 0.13 & $-$0.06 & $-$0.12 & 0.11 & 0.01\\
+Listed equities & 1.00 & 0.16 & $-$0.06 & $-$0.20 & 0.12 & 0.02\\
+Premium, \% a year & 6.7 & 0.1 & 3.2 & 3.6 & 2.4 & 6.7\\\bottomrule
+\end{tabularx}\src{Monthly excess returns, developed-market factors, Nov 2011--Sept 2026. Premium: average 1990--2026. Size, value, profitability, investment, momentum.}\end{table}
+
+\subsection{Currency}
+All foreign government bonds are hedged into dollars. Unhedged, sterling alone would double the volatility of the gilts. Equity currencies stay open, except for half of the Japanese equities. Non-dollar exposure falls from 39.0\% to 32.7\% of net assets, inside our 20--40\% band. Hedging also earns income today, since US short rates are above those of Japan and the euro area: 3.1\% a year on the yen and 1.6\% on the euro.
+
+\section{Can the target be met?}\label{sec:target}
+
+At market prices the portfolio is expected to compound at 7.60\% a year net of fees. That is 0.9 points better than the Reference and 0.8 points short of the target. Our views add 0.78 points and take the figure to 8.38\% (Figure~\ref{fig:bridge}).
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figures/bridge.pdf}
+\caption{(a) The target is reached only with our views. (b) The margin is thin: the views must deliver 5.9 of the 6.0 points assumed at full confidence.}\label{fig:bridge}\end{figure}
+
+\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{figures/backtest.pdf}
+\caption{Value of \usd 1 and drawdown from peak, January 2012 to June 2026, monthly rebalancing, without option hedges. The strict variant replaces the nine vision holdings with their indices and the private-market indices with listed proxies.}\label{fig:backtest}\end{figure*}
+\begin{table*}[t]\caption{Backtest results, January 2012 to June 2026 (174 months)}\label{tab:backtest}\tabset
+\begin{tabularx}{\textwidth}{@{}Yrrrrrrr@{}}\toprule
+ & Return & Volatility & Sharpe & Sortino & Max. drawdown & Tracking error & Information ratio\\\midrule
+Proposed portfolio & 11.3\% & 10.2\% & 0.94 & 1.51 & $-$17.2\% & 2.5\% & 0.83\\
+\quad vision holdings replaced by their index & 9.8\% & 10.3\% & 0.79 & 1.21 & $-$21.5\% & 2.0\% & 0.37\\
+\quad private markets replaced by listed proxies & 10.7\% & 12.6\% & 0.72 & 1.11 & $-$22.5\% & 3.5\% & 0.51\\
+\quad both replacements (strict variant) & 9.2\% & 12.7\% & 0.59 & 0.89 & $-$26.6\% & 3.3\% & 0.14\\
+Reference 70/30 & 9.0\% & 10.2\% & 0.72 & 1.11 & $-$21.6\% & -- & --\\\bottomrule
+\end{tabularx}\src{Geometric annualised returns in US dollars. T-bill return over the period: 1.7\% a year. The strict variant was calculated for this report from the workbook's monthly return series.}\end{table*}
+The Board should read this result carefully, for three reasons.
+
+First, the margin over the target is one basis point. The views must earn 5.9 points a year at full confidence, almost exactly what we assume. If they earned half of that, the expected return would be 8.0\%.
+
+Second, the hedges are not in the 8.38\%. Under the model's own return assumptions the option programme has an expected net cost of about one basis point a year, which is enough to absorb the margin. In a year when no option pays, the cost is the full premium of 0.43\% of net assets.
+
+Third, no portfolio inside the mandate reaches CPI + 6\% on market prices alone. The best we can find, without leverage or views, compounds at 8.1\%. The target is an ambition that depends on skill, and it should be described as such.
+
+\begin{table}[t]\caption{Ten-year cases, without views}\label{tab:tenyear}\tabset
+\begin{tabularx}{\columnwidth}{@{}Yrrr@{}}\toprule
+ & Bad & Base & Good\\\midrule
+Story & AI disappoints & Market prices & AI raises growth\\
+Compound net return & 6.4\% & 7.6\% & 8.0\%\\
+Inflation & 3.4\% & 2.4\% & 2.4\%\\
+Target & 9.4\% & 8.4\% & 8.4\%\\
+Gap, points & $-$3.0 & $-$0.8 & $-$0.4\\
+Fund value, \usd bn & 37.1 & 41.6 & 43.0\\\bottomrule
+\end{tabularx}\end{table}
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figures/tenyear.pdf}
+\caption{Expected value of today's \usd 20 billion over ten years, \usd bn, nominal, before new contributions. Labels show year-ten values.}\label{fig:tenyear}\end{figure}
+
+Even the bad case, in which valuations fall halfway back to their 20-year median and growth slows, leaves the Fund at \usd 37 billion after ten years (Table~\ref{tab:tenyear} and Figure~\ref{fig:tenyear}). These are expected values. A single decade can turn out far better or worse.
+
+\section{What the record shows}\label{sec:evidence}
+
+\subsection{Backtest}
+
+
+
+
+
+Held at today's weights since 2012, the portfolio would have returned 11.3\% a year against 9.0\% for the Reference, with the same volatility and a smaller worst drawdown (Table~\ref{tab:backtest}, Figure~\ref{fig:backtest}). It would have led in 11 of the 15 calendar periods, counting the first half of 2026.
+
+We do not offer this as proof. Two features flatter it. The nine companies were chosen in 2026, with knowledge of which had done well. And private-market indices are smoothed, so the backtest shows 10.2\% volatility where we expect 15.7\%. The workbook removes these one at a time. For this report we removed both together. This strict variant returned 9.2\% a year, 0.2 points above the Reference, with 12.7\% volatility and a Sharpe ratio of 0.59 against 0.72.
+
+The honest reading is that the allocation alone did not beat the Reference per unit of risk over a period in which US large companies led the world. The case for it now is different. Bonds and US equities start from other prices than in 2012, and the overweights are in the markets that lagged.
+
+\subsection{Attribution}
+Brinson--Fachler attribution \cite{brinson}, linked over time with Cari\~no's method \cite{carino}, splits the 2.26-point excess return (Figure~\ref{fig:attr}). Asset allocation gives 1.82 points: 1.17 from holding fewer bonds and 0.65 from private markets, with small and offsetting amounts elsewhere. Selection gives 0.30 and interaction 0.15.
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figures/attribution.pdf}
+\caption{Excess return over the Reference, 2012--2026. Four-fifths came from asset allocation.}\label{fig:attr}\end{figure}
+
+By holding, the nine vision companies added 1.47 points a year, while the four ESG equity funds cost 0.74, mostly because emerging markets lagged. Looking ahead, we expect an arithmetic excess of 2.1 points: 0.8 from the views, 0.8 from cheaper equity markets, 0.4 from fewer bonds and 0.4 from private markets, less small negatives elsewhere.
+
+\section{Risk}\label{sec:risk}
+
+The Board has said it will accept large falls if it knows their size in advance. This section moves from ordinary days to crises, then to credit, liquidity and leverage. All figures include the hedges unless stated.
+
+\subsection{Value at risk and expected shortfall}
+
+\begin{table}[t]\caption{Tail risk after hedges, loss in \% of net assets}\label{tab:var}\tabset
+\begin{tabularx}{\columnwidth}{@{}Yrrr@{}}\toprule
+ & Parametric & Historical & Param., \usd m\\\midrule
+1-day 99\% VaR & 1.91 & 2.24 & 383\\
+1-day 97.5\% ES & 1.92 & 2.28 & 385\\
+1-month 99\% VaR & 8.77 & 8.02 & 1,754\\
+1-month 97.5\% ES & 8.81 & 7.34 & 1,762\\
+1-year 95\% ES (mandate) & 29.52 & 9.05 & 5,905\\\bottomrule
+\end{tabularx}\src{Daily: 500 days to 30 Sept 2026. Monthly historical: 174 months. One-year parametric: equation (\ref{eq:es}); one-year historical: rolling 12-month backtest returns.}\end{table}
+
+On the normal model, the Fund loses more than \usd 383 million on about one day in a hundred (Table~\ref{tab:var}). Actual daily tails are 19\% heavier than the normal model implies, which is why we carry that ratio into the annual measure.
+
+The mandate's test is the one that binds. Depending on method, the one-year ES lies between 9\% and 29.5\% (Figure~\ref{fig:es}a). We report the highest. The historical figure is low because the sample contains no crisis like 2008 and because private prices are smoothed.
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figures/es.pdf}
+\caption{(a) Four estimates of the one-year 95\% ES. (b) On the adopted method the limit is reached at 15.9\% volatility, well below the mandate's 18\% ceiling.}\label{fig:es}\end{figure}
+
+On this measure the mandate's two risk limits conflict. At 18\% volatility, the top of the permitted range, the ES would be 35\% (Figure~\ref{fig:es}b). The tail limit is reached at 15.9\%, so the usable range is 14\% to 15.9\%, and the proposal at 15.7\% sits near its top. We recommend that the Board adopt 15.9\% as the working ceiling.
+
+\subsection{Stress tests}
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figures/stress.pdf}
+\caption{Loss on today's portfolio in four scenarios. The proposal loses more than the Reference in equity crises and less in an inflation shock.}\label{fig:stress}\end{figure}
+
+We replay three past crises on today's holdings and add a commodity collapse specific to Atlantis (Figure~\ref{fig:stress}). A repeat of October 2007 to February 2009 would cost 43.9\% after hedges, or \usd 8.8 billion. The Reference would lose 36.6\%. In the 2022 inflation shock the order reverses, 18.3\% against 22.0\%, because the Fund holds fewer bonds.
+
+A loss above 30\% does not contradict the ES figure. ES averages the worst 5\% of single years, while the 2007--09 fall lasted 16 months. The Board should nonetheless expect that a loss of this size is possible, and decide now that it would hold its course.
+
+In the commodity collapse (copper $-$40\%, gas-linked income $-$50\%, equities $-$10\%) the Fund loses 9.9\%. Atlantis also contributes \usd 675 million less in that year. The copper hedge pays \usd 152 million before its cost, about half of the copper-linked shortfall.
+
+A crisis also creates a breach without any trade. If private valuations lag, private markets rise from 15.2\% to 23.3\% of net assets, above the 20\% cap. This is why we ask for a target near 13\% and a 12-month cure period.
+
+\subsection{The Board's six scenarios}
+\begin{table*}[t]\caption{How the Board's scenarios pass through the Fund}\label{tab:scen}\tabset
+\begin{tabularx}{\textwidth}{@{}L{2.9cm}YL{4.6cm}Y@{}}\toprule
+Scenario & Main channel & Estimated effect on net assets & What helps, and what remains open\\\midrule
+Energy or geopolitical shock & Bonds and equities fall together & $-$18.3\% in the 2022 replay (Reference $-$22.0\%) & Index-linked bonds and gold fell less than nominal bonds; Constellation and the yen hedge gained\\
+AI investment disappoints & Theme companies (8.1\% of assets) and Asian chip makers inside the index funds & $-$10.7\% in our bad-year story & Put spreads on US equities; early-stage names capped at 1\%\\
+Long rates rise further & Bond sleeve, duration 5.1 years & $-$0.6\% for each percentage point, before any fall in equities & Short and index-linked bonds; equity valuations are the larger exposure\\
+Credit and refinancing stress & Equity and private equity; little direct credit & $-$18.3\% in the Lehman-month replay (Reference $-$14.8\%) & No corporate bonds; margin calls covered 5.6 times\\
+Growth slowdown, falling inflation & Cyclical equities, mid-sized companies & $-$43.9\% in the 2007--09 replay (Reference $-$36.6\%) & Treasuries gained, but at 10.9\% of assets bonds are too small to offset equities\\
+Commodity collapse & Emerging markets, miners and contributions & $-$9.9\%, plus \usd 0.5 billion of lost inflow after the hedge & Copper put spread; gas revenue unhedged\\\bottomrule
+\end{tabularx}\src{Replays and stories from the portfolio model, after hedges. Rate effect: bond-sleeve sensitivity of \usd 1.11 million per basis point.}\end{table*}
+Table~\ref{tab:scen} answers the Board's question on each scenario in the case. The AI scenario is the one we built the hedges around. In our bad-year story, AI spending is cut and the world enters recession. The Fund loses 11.8\% before hedges and 10.7\% after, a year we expect about once in 15. The mirror image, in which AI lifts productivity, returns 24.3\% after hedges, about one year in six. A regular year returns 7.5\%.
+
+\subsection{Credit and counterparty risk}
+The \usd 2.2 billion bond sleeve is entirely sovereign: 82\% rated AA, 9\% AAA and 9\% A. Its expected credit loss is \usd 0.3 million a year. Private credit is only 0.9\% of the Fund and carries most of the rest (Table~\ref{tab:credit}).
+
+\begin{table}[t]\caption{Credit and counterparty risk}\label{tab:credit}\tabset
+\begin{tabularx}{\columnwidth}{@{}Yrrr@{}}\toprule
+\textit{Credit}, \usd m & Exposure & Exp. loss & Per bp\\\midrule
+Government bonds & 2,180 & 0.27 & 1.11\\
+Private credit (B, PD 3.34\%) & 182 & 3.65 & 0.05\\
+Total & 2,362 & 3.92 & 1.16\\\midrule
+\textit{OTC derivatives}, \usd m & Notional & \multicolumn{2}{r}{Potential exposure}\\\midrule
+Yen swap & 573 & \multicolumn{2}{r}{25.5}\\
+S\&P 400 put spread & 1,514 & \multicolumn{2}{r}{21.6}\\
+Sterling forward & 488 & \multicolumn{2}{r}{15.8}\\
+Euro forward & 200 & \multicolumn{2}{r}{6.7}\\
+Total, 0.35\% of net assets & & \multicolumn{2}{r}{69.7}\\\bottomrule
+\end{tabularx}\src{Expected loss = PD $\times$ 60\% loss given default $\times$ exposure; default rates from Hull \cite{hull}. Potential exposure: 99\%, ten days, daily collateral.}\end{table}
+
+Over-the-counter hedges are spread across four dealers with daily collateral. The largest potential exposure to one bank is 0.13\% of net assets. We considered credit default swaps on that dealer and rejected them: a default would cost at most \usd 15 million, and the swap would bring a new counterparty.
+
+\subsection{Liquidity and leverage}
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figures/liquidity.pdf}
+\caption{Share of the Fund that can be sold. The mandate floor is met with a wide margin, unless the four ESG funds could only be sold on the stock exchange.}\label{fig:liq}\end{figure}
+
+In stressed markets 78\% of the Fund can be sold within a month, against a floor of 50\% (Figure~\ref{fig:liq}). That result has a condition. Our positions are large relative to the ESG funds themselves: seven times the current assets of the mid-cap fund and 19 times those of the emerging-market fund (Table~\ref{tab:size}). If these funds could be sold only on the exchange, the one-month figure would fall to 35\% and the mandate would be breached. Decision~4 removes this dependence, as described in Section~\ref{sec:governance}.
+
+\begin{table}[t]\caption{Position size against fund size}\label{tab:size}\tabset
+\begin{tabularx}{\columnwidth}{@{}Yrrl@{}}\toprule
+Exposure & \usd m & \% of fund & Route\\\midrule
+Emerging markets (EMXF) & 3,082 & 1,895 & Mandate\\
+US mid-sized (XJH) & 2,966 & 698 & Mandate\\
+Developed ex-US (DMXF) & 2,602 & 257 & Mandate\\
+US large (ESGV) & 1,382 & 11 & Fund\\
+Japanese bonds (572A) & 190 & 11,224 & Direct bonds\\
+German bonds (EL4U) & 200 & 96 & Direct bonds\\
+UK gilts (GBPG) & 488 & 48 & Direct bonds\\\bottomrule
+\end{tabularx}\src{Position divided by current fund assets. The Fund's own trigger for review is 25\%.}\end{table}
+
+There is no borrowing. Gross exposure is 110.0\% with derivatives and net exposure 94.8\%. If the dollar fell 10\% in a month, margin calls would total \usd 126 million. Cash after premiums and short Treasuries come to \usd 710 million, 5.6 times that amount, without relying on new contributions.
+
+\section{Hedging}\label{sec:hedging}
+
+\begin{table*}[t]\caption{Derivative positions}\label{tab:hedges}\tabset
+\begin{tabularx}{\textwidth}{@{}L{3.55cm}rrrL{2.55cm}YL{3.3cm}@{}}\toprule
+Position & Notional & Exposure & Cost & Collateral & Purpose & Effectiveness\\
+ & \usd m & \usd m & \usd m & & &\\\midrule
+S\&P 500 put spread 95/80, Sept 2027 & 727 & $-$130 & 15.8 & Listed; none & Half of US large companies & R\textsuperscript{2} 0.99 with the fund\\
+S\&P 400 put spread 95/80, Dec 2027 & 1,514 & $-$253 & 36.9 & Dealer; daily & Half of US mid-sized companies & R\textsuperscript{2} 0.98 with the fund\\
+Copper put spread 90/70, Sept 2027 & 750 & $-$170 & 33.0 & Listed; none & Next year's copper-linked contributions & 43\% of the loss if copper falls 25\%\\
+Yen swap, 12 months & 573 & $-$573 & $-$17.7 & Dealer; daily & Japanese bonds; half of Japanese equities & 97\% of variance removed (bonds)\\
+Euro forward, 12 months & 200 & $-$200 & $-$3.1 & Dealer; daily & German bonds & 76\% of variance removed\\
+Sterling forward, 12 months & 488 & $-$488 & $-$0.5 & Dealer; daily & UK gilts & 69\% of variance removed\\\bottomrule
+\end{tabularx}\src{Exposure: options at delta, currency hedges at notional. The two forwards count as one hedge. Cost over one year; negative = income. Strikes in \% of the price at 30 September 2026. Pricing: Bloomberg mid prices for equity options, Black's model \cite{black} for copper.}\end{table*}
+
+Each derivative has one job (Table~\ref{tab:hedges}). A put spread buys protection below one level and sells it below a lower one. The sold option helps to pay for the bought one and is always covered by it, so the Fund writes no uncovered options.
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figures/payoff.pdf}
+\caption{Profit at expiry after premium, if both US indices move by the same amount. Protection stops growing at $-$20\% for equities and $-$30\% for copper.}\label{fig:payoff}\end{figure}
+
+The hedges are meant to soften losses, not to remove them. They cut the loss by 0.8 to 1.7 points of net assets in every stress test, and by about 0.06 points on an ordinary bad day. Equity protection is worth at most \usd 287 million net, reached at a fall of 20\% (Figure~\ref{fig:payoff}). Beyond that the Fund bears the loss.
+
+The copper hedge protects the contributions of the government rather than an asset of the Fund, so it is our only net short position, at 0.85\% of net assets. We do not hedge natural gas because we found no liquid contract that matches Atlantis's sales. The Board should know that this half of the revenue risk stays open.
+
+\section{Responsible investment}\label{sec:esg}
+
+\textbf{Exclusions.} All 11 directly held companies (20.0\% of net assets) pass the screens for controversial weapons, tobacco, thermal coal and oil sands, and severe breaches of global norms. The four equity funds (50.2\%) apply the same exclusions through their index rules. Options on unscreened indices are used only to reduce exposure. In private markets the exclusions enter manager selection and side letters.
+
+\begin{table*}[t]\caption{Operational and model risks}\label{tab:register}\tabset
+\begin{tabularx}{\textwidth}{@{}L{2.3cm}cYYL{2.1cm}@{}}\toprule
+Risk & Score & Control & Trigger for review & Owner\\\midrule
+Model and estimation error & 16 & Returns from prices, resampling, volatility floors, stressed correlations & More than 4 VaR breaches in 250 days; realised volatility outside 12--20\% & CIO, risk function\\
+Data error & 12 & Currency and second-source check of every series; independent recomputation & Volatility more than 50\% away from its asset class & Risk function\\
+Implementation and liquidity & 9 & Segregated mandates; daily collateral agreements & Position above 25\% of a fund; margin cover below 2$\times$ & Operations\\
+Key person & 8 & Second reviewer for every change; hedge roll calendar & Unreviewed change; missed roll date & CIO\\
+ESG data and greenwashing & 6 & Quarterly look-through; controversy check before each purchase & Excluded names above 0.5\%; carbon intensity less than 30\% below index & ESG lead\\\bottomrule
+\end{tabularx}\src{Score = likelihood (1--5) $\times$ impact (1--5). 12 or more: reviewed by the Board each quarter.}\end{table*}
+
+\textbf{Cost.} The screens create a tracking error of 0.75\% of net assets a year against unscreened versions of the same indices.
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figures/carbon.pdf}
+\caption{Contribution of each holding to the weighted average carbon intensity (WACI) of 73.3, against 113 for MSCI ACWI. Climate-solution companies add about a third.}\label{fig:carbon}\end{figure}
+
+\textbf{Carbon.} The carbon intensity of listed equities is 73.3 tonnes of CO\textsubscript{2} equivalent per million dollars of sales, 35\% below MSCI ACWI (Figure~\ref{fig:carbon}). Our limit is 30\% below. Holdings that supply low-carbon power and materials (Constellation, Iberdrola, Cameco and MP Materials) are 7.3\% of the Fund and 32\% of its measured intensity, so we report them separately rather than let the average hide them. The measure covers 70\% of net assets and excludes Scope 3 emissions, sovereign bonds and private markets.
+
+\section{Implementation and governance}\label{sec:governance}
+
+\subsection{From funds to mandates}
+\begin{table}[t]\caption{Risk dashboard for the Board}\label{tab:limits}\tabset
+\begin{tabularx}{\columnwidth}{@{}Yrrl@{}}\toprule
+Measure & Today & Limit & Status\\\midrule
+\multicolumn{4}{@{}l}{\textit{Mandate}}\\
+One-year 95\% ES & 29.5\% & 30\% & Watch\\
+Volatility & 15.7\% & 14--18\%\textsuperscript{a} & Pass\\
+Sellable in 30 days, stressed & 78\% & $\geq$ 50\% & Pass\\
+Private markets & 15.2\% & $\leq$ 20\%\textsuperscript{b} & Pass\\
+Largest company (direct) & 2.67\% & $\leq$ 3\% & Pass\\
+Gross exposure & 110.0\% & $\leq$ 130\% & Pass\\
+Short positions & 0.85\% & $\leq$ 20\% & Pass\\
+Cash after premiums & 2.02\% & $\geq$ 2\% & Watch\\\midrule
+\multicolumn{4}{@{}l}{\textit{Recommended}}\\
+1-month 99\% VaR, historical & 8.0\% & $\leq$ 12\% & Pass\\
+Tracking error to Reference & 2.5\% & $\leq$ 6\% & Pass\\
+Beta to global equities & 0.87 & 0.60--0.90 & Watch\\
+Margin cover & 5.6$\times$ & $\geq$ 2$\times$ & Pass\\
+Exposure to one bank & 0.13\% & $\leq$ 1\% & Pass\\
+Non-dollar exposure & 32.7\% & 20--40\% & Pass\\
+Carbon intensity vs index & $-$35\% & $\leq-$30\% & Pass\\\bottomrule
+\end{tabularx}\src{\textsuperscript{a}\,Working ceiling proposed at 15.9\%. \textsuperscript{b}\,Target about 13\%, including undrawn commitments in the pacing plan. Watch: our reading of a thin margin.}\end{table}
+
+
+
+
+
+Exchange-traded funds define our exposures and supply the data, but at this scale they are not how the Fund should hold them. Six positions exceed our own 25\% trigger from the first day (Table~\ref{tab:size}). The three equity positions should be segregated mandates that track the same ESG indices, so the Fund owns the shares directly. The three foreign bond positions should be bought as government bonds. Each mandate should be funded only once custody and index licences are in place.
+
+\subsection{Rebalancing}
+Weights are checked monthly. New contributions, equal to 7.5\% of net assets a year, buy whatever is below target. A holding that drifts by more than a fifth of its weight, or an asset class by more than three points, is traded halfway back, always inside the policy ranges. In 5,000 simulated five-year paths this rule turned over 2.5\% of net assets a year, against 8.1\% for a quarterly reset, with the same tracking error to target weights (0.3\%). Private markets are never sold to rebalance.
+
+
+\subsection{Risk register}
+Table~\ref{tab:register} lists the five main operational and model risks. Model error scores highest. The scores are our judgement.
+
+
+
+\begin{table*}[t]{\sffamily\bfseries\large A\hspace{.6em}Model portfolio\par}\vspace{2pt}
+\caption{Holdings at 30 September 2026. Net assets \usd 20 billion}\label{tab:holdings}\tabset\setlength{\tabcolsep}{4.2pt}\renewcommand{\arraystretch}{.97}
+\begin{tabularx}{\textwidth}{@{}Yllrrrrrr@{}}\toprule
+Holding & Ticker & ISIN & Weight & Amount & Return & With view & Volatility & Risk share\\
+ & & & \% & \usd m & \% & \% & \% & \% of var.\\\midrule
+\rawinput{tables/holdings.tex}
+\midrule\textbf{Total} & & & 100.00 & 20,000 & 8.9 & 9.7 & 15.7 & 100.0\\\bottomrule
+\end{tabularx}\src{Returns are arithmetic, before fees (weighted average fund fee: 0.07\%). \textsuperscript{S}\,Intelligence and security theme. \textsuperscript{D}\,Demographics theme. \textsuperscript{*}\,Gold is part of real assets (6.0\%). Private programmes are fund commitments, modelled with the Hamilton Lane indices HLBAPE, HLBAPC and HLBARA. The Japanese bond fund was listed in May 2026; its history is proxied. Tickers are the reference exposures; see Section~\ref{sec:governance} for how they should be held.}\end{table*}
+\subsection{Limits and dashboard}
+The proposal passes all 19 mandate and policy checks. Table~\ref{tab:limits} shows the ones that matter most and the limits we recommend. Two deserve the Board's attention each quarter: the annual ES, which uses 98\% of its limit, and cash after premiums, which is only 0.02 points above its floor.
+
+
+
+\subsection{When to revisit the recommendation}
+In our judgement, any of these events should bring the proposal back to the Board before the annual review: the one-year ES passed 30\%; forward earnings in emerging markets fell short enough to remove their valuation advantage; credit spreads widened to the point where corporate bonds paid for their risk; or contributions fell by more than a third.
+
+\section{Limitations}\label{sec:limits}
+
+\textbf{Views decide the headline.} Without them the proposal is a better portfolio than the Reference on our forward estimates, but not one that meets the target.
+
+\textbf{Expected returns are estimates.} The spread between our bad and good ten-year cases is 1.6 points a year, more than the gap we are trying to close.
+
+\textbf{Proxies stand in for history.} Private equity is modelled as 1.2 times global equities in daily and stress data. The funds actually chosen could do worse. Several holdings did not exist in 2008.
+
+\textbf{Correlations can rise further.} A 25\% stress was not enough to describe 2022, when bonds and equities fell together.
+
+\textbf{Some inputs are judgements.} The copper share of contributions (half), the volatility of the lower copper strike and the confidence scores are our assumptions, not market data.
+
+\section{Conclusion}
+
+The Fund has a long horizon and no withdrawals before 2040. It should use that advantage. We recommend more growth, spread across regions and private markets, and held just inside the Board's tail limit. On today's prices the allocation should earn about 0.9 points a year more than the 70/30 Reference. Whether it reaches CPI + 6\% depends on nine company views that have yet to prove themselves.
+
+The cost is plain. In a crisis on the scale of 2008 this portfolio would lose more than the Reference, and the hedges would recover only a small part. If the Board can accept that, we recommend approval of the six decisions in Section~1. If it cannot, the right response is a lower return target, not a more hopeful forecast.
+
+\section*{Acknowledgements and declaration}
+{\small This report builds on the portfolio model, Python notebook and presentation prepared by Group~3 for the joint SIPA (KX07) and QFRM (KX08) assessment. Atlantis, the Fund and its Board are fictional. Generative AI (Claude, Anthropic) was used to draft the text, produce the figures from the workbook and re-run the model checks. This document is academic work and not investment advice.\par}
+
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{1.0pt plus 1pt}\setlength{\parskip}{0pt}\raggedright
+\bibitem{acerbi} Acerbi, C. and Tasche, D. (2002). On the coherence of expected shortfall. \textit{Journal of Banking \& Finance}, 26(7), 1487--1503.
+\bibitem{bernstein} Bernstein, W. J. and Arnott, R. D. (2003). Earnings growth: the two percent dilution. \textit{Financial Analysts Journal}, 59(5), 47--55.
+\bibitem{black} Black, F. (1976). The pricing of commodity contracts. \textit{Journal of Financial Economics}, 3(1--2), 167--179.
+\bibitem{brinson} Brinson, G. P. and Fachler, N. (1985). Measuring non-U.S. equity portfolio performance. \textit{Journal of Portfolio Management}, 11(3), 73--76.
+\bibitem{carhart} Carhart, M. M. (1997). On persistence in mutual fund performance. \textit{Journal of Finance}, 52(1), 57--82.
+\bibitem{carino} Cari\~no, D. R. (1999). Combining attribution effects over time. \textit{Journal of Performance Measurement}, 3(4), 5--14.
+\bibitem{case} ESCP Business School (2026). \textit{Atlantis Future Generations Fund: case narrative 2026/27}. Market data at 2 October 2026 or earlier, from the OECD, BLS, Federal Reserve, ECB, US Treasury, ICE BofA, LSEG and Cboe.
+\bibitem{erb} Erb, C. B. and Harvey, C. R. (2013). The golden dilemma. \textit{Financial Analysts Journal}, 69(4), 10--42.
+\bibitem{fama} Fama, E. F. and French, K. R. (2015). A five-factor asset pricing model. \textit{Journal of Financial Economics}, 116(1), 1--22.
+\bibitem{geltner} Geltner, D. (1993). Estimating market values from appraised values without assuming an efficient market. \textit{Journal of Real Estate Research}, 8(3), 325--345.
+\bibitem{grinold} Grinold, R. C. and Kroner, K. F. (2002). The equity risk premium. \textit{Investment Insights}, 5(3), Barclays Global Investors.
+\bibitem{harris} Harris, R. S., Jenkinson, T. and Kaplan, S. N. (2014). Private equity performance: what do we know? \textit{Journal of Finance}, 69(5), 1851--1882.
+\bibitem{higham} Higham, N. J. (2002). Computing the nearest correlation matrix: a problem from finance. \textit{IMA Journal of Numerical Analysis}, 22(3), 329--343.
+\bibitem{hull} Hull, J. C. (2023). \textit{Risk Management and Financial Institutions}, 6th ed. Wiley. Table 17.1.
+\bibitem{jpm} J.P. Morgan Asset Management (2025). \textit{2026 Long-Term Capital Market Assumptions}.
+\bibitem{markowitz} Markowitz, H. (1952). Portfolio selection. \textit{Journal of Finance}, 7(1), 77--91.
+\bibitem{michaud} Michaud, R. O. (1989). The Markowitz optimization enigma: is `optimized' optimal? \textit{Financial Analysts Journal}, 45(1), 31--42.
+\bibitem{sharpe} Sharpe, W. F. (1964). Capital asset prices: a theory of market equilibrium under conditions of risk. \textit{Journal of Finance}, 19(3), 425--442.
+\end{thebibliography}
+
+\appendix\setcounter{section}{1}\section{Reproducing the results}
+{\small The accompanying folder contains everything behind this report. \texttt{Atlantis\_AFGF\_portfolio\_model.xlsx} holds the data and all calculations; its \textit{Overview} sheet explains the structure. \texttt{check/} contains the Python notebook that recomputes the workbook, with its instructions and output files. \texttt{report\_source/} contains the script that draws every figure from the workbook and the source of this document. Random draws use fixed seeds, so results repeat exactly.
+
+Three figures were calculated for this report and are not in the workbook: the strict backtest variant (Table~\ref{tab:backtest}), the break-even level of the views (Figure~\ref{fig:bridge}b) and the expected net cost of the option programme (Section~\ref{sec:target}). The last one values each put spread with log-normal returns at the model's own expected return and volatility, and assumes no drift in the copper future. All three are in \texttt{report\_source/figures.py}.\par}
+\end{document}
